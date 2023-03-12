@@ -1,1 +1,7 @@
-Welcome to the Ash OS wiki. This wiki is aimed to give an insight into how the project works, what components are being used to build and also gives directions on contributing to this project.
+## The Ash OS wiki
+
+Welcome to the wiki. This is created to allow contributors to understand the project and allow them to contribute to the project. 
+
+Ash OS is an Arch Linux based distribution project which aims to provide a better performance and battery life on older laptops compared to other distributions as well as allow users to use Android and Windows applications out of the box without needing configuration. 
+
+To understand the development process, read ahead. 

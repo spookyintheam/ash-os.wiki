@@ -1,0 +1,1 @@
+Welcome to the Ash OS wiki. This wiki is aimed to give an insight into how the project works, what components are being used to build and also gives directions on contributing to this project.

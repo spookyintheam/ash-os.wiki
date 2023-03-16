@@ -2,6 +2,11 @@ Ash OS uses the standard `arch-install-scripts` for building the ISO. You need t
 
 ## Prerequisites
 
+The repository uses some submodules for [lunarvim](https://github.com/lunarvim/lunarvim). To clone this repository, run: 
+```
+git clone --recurse-submodules https://github.com/ghostx31/ash-os
+```
+
 To be able to build the ISO, you firstly need to add the `chaotic-aur` repository in your system. You need to follow the instructions on [Chaotic AUR's website](https://aur.chaotic.cx/) to add it to your repository list. 
 
 Once it's added, you need to first install the `just` package using `pacman`. 
@@ -22,3 +27,7 @@ This should set up the local repository.
 - The ISO can be built by running `just build`. This creates an ISO in the `out/` directory. 
 - Building the ISO also creates residual files. To clean them, run `just clean`. 
 - To run the ISO, use the command `just run`. 
+
+### Setting up Git LFS
+
+Since GitHub only allows for objects up to 100 MB to be pushed, this repository uses Git LFS to save such blobs. To set up Git LFS, make sure to install all dependencies of this project using `just install`. Once done, from the root of the repository, run `git lfs install`. This should set up Git LFS for your system. 

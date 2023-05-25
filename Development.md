@@ -7,27 +7,19 @@ The repository uses some submodules for [lunarvim](https://github.com/lunarvim/l
 git clone --recurse-submodules https://github.com/ghostx31/ash-os
 ```
 
-To be able to build the ISO, you firstly need to add the `chaotic-aur` repository in your system. You need to follow the instructions on [Chaotic AUR's website](https://aur.chaotic.cx/) to add it to your repository list. 
-
-Once it's added, you need to first install the `just` package using `pacman`. 
-
-Now install the other required packages by running the command `just install`. You are now ready to build the ISO. 
-
-## Adding the local repository correctly
-
-The build system also utilizes a local repository to install some packages like `heroic-games-launcher-bin` which are not available in either Arch Linux's official repositories or in Chaotic AUR as well. It also hosts two of our own packages `ash-calamares-config` and the Calamares installer framework, which are used to install the distribution on the system. 
-
-To add the local repository, you first need to edit the `archiso/pacman.conf`. 
-- Find the header which says `[custom]`. In this, you need to edit the `Server` setting and replace it with the location of the cloned repository on your system in the format `file://$(pwd)/local-repo/local/repo`. Replace `$(pwd)` with the local location of your cloned repository. 
-- Now, remove all db files from `local-repo/local/repo`. Then re-add the custom db files using the command, `repo-add local-repo/local/repo/custom.db.tar.gz local-repo/local/repo/*.pkg.tar.zst`. 
-
-This should set up the local repository. 
-
 ## Building the ISO 
-- The ISO can be built by running `just build`. This creates an ISO in the `out/` directory. 
-- Building the ISO also creates residual files. To clean them, run `just clean`. 
-- To run the ISO, use the command `just run`. 
+The ISO is built using Docker. The root of the project contains a `Dockerfile`. To build a docker container from this `Dockerfile`, run the following command:
+```bash
+docker build --rm -t ash-os:latest .
+```
+Now run the image using the following command to build the ISO:
+```bash
+docker run -v $(pwd)/out:/build/out --privileged ash-os:latest
+```
 
-### Setting up Git LFS
+Alternatively, a Docker image on Docker Hub also exists, which is used for building the ISO from the latest tag. To build using this Docker image, run the command:
+```bash
+docker run -v $(pwd)/out:/build/out spookyintheam/ash-os:latest
+```
 
-Since GitHub only allows for objects up to 100 MB to be pushed, this repository uses Git LFS to save such blobs. To set up Git LFS, make sure to install all dependencies of this project using `just install`. Once done, from the root of the repository, run `git lfs install`. This should set up Git LFS for your system. 
+To introduce any changes to the existing build, make your changes locally, and then build and run the docker container to produce a fresh ISO. Any changes you make need to be created against the dev branch. 

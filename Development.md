@@ -1,4 +1,4 @@
-Ash OS uses the standard `arch-install-scripts` for building the ISO. You need to run an Arch Linux based distribution to be able to build this project. 
+Ash OS uses the standard `arch-install-scripts` for building the ISO. You need to install the Docker engine to be able to build this project.  
 
 ## Prerequisites
 
